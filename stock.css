@@ -97,28 +97,31 @@ select{
    LOGO
 ======================================== */
 
+/* Logo sizes match .brand in style.css */
 .stock-brand{
   display:flex;
 
   align-items:center;
 
-  width:300px;
+  width:340px;
 
   height:82px;
 
-  overflow:hidden;
+  flex:0 0 340px;
 }
 
 .stock-brand img{
   display:block;
 
-  width:260px;
+  width:300px;
 
   height:auto;
 
-  max-width:100%;
+  max-width:none;
 
-  object-fit:contain;
+  transform:scale(1.10);
+
+  transform-origin:left center;
 }
 
 
@@ -870,6 +873,27 @@ footer{
 
 
 /* ========================================
+   LOGO, SMALLER DESKTOP
+======================================== */
+
+@media(max-width:1100px){
+
+  .stock-brand{
+    width:260px;
+
+    flex-basis:260px;
+  }
+
+  .stock-brand img{
+    width:245px;
+
+    transform:scale(1.06);
+  }
+
+}
+
+
+/* ========================================
    TABLET
 ======================================== */
 
@@ -906,19 +930,23 @@ footer{
 
     padding:
       0
-      20px;
+      24px;
   }
 
 
   .stock-brand{
-    width:190px;
+    width:175px;
 
     height:70px;
+
+    flex-basis:175px;
   }
 
 
   .stock-brand img{
-    width:180px;
+    width:165px;
+
+    transform:scale(1.05);
   }
 
 
