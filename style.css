@@ -55,7 +55,8 @@ a{
 
   height:82px;
 
-  padding:0 max(28px,var(--side));
+  /* Lines up with the centered content on wide screens */
+  padding:0 max(28px,var(--side),calc((100% - var(--max)) / 2));
 
   display:flex;
   align-items:center;
@@ -775,7 +776,7 @@ h2{
 
 
 .solution-copy{
-  margin:0 !important;
+  margin:0 0 0 max(0px,calc((100% - var(--max)) / 2)) !important;
 
   max-width:800px !important;
 }
@@ -1040,7 +1041,7 @@ h2{
 ======================================== */
 
 footer{
-  padding:28px max(28px,var(--side));
+  padding:28px max(28px,var(--side),calc((100% - var(--max)) / 2));
 
   display:flex;
 
