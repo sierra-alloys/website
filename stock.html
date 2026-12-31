@@ -23,7 +23,7 @@
 
   <link
     rel="stylesheet"
-    href="./stock.css?v=20260919-3"
+    href="./stock.css?v=20261231-2"
   >
 </head>
 
@@ -474,6 +474,8 @@
 
             <th>STATUS</th>
 
+            <th>INQUIRY</th>
+
           </tr>
 
         </thead>
@@ -559,6 +561,43 @@
 
 
 <!-- ========================================
+     INQUIRY BAR
+======================================== -->
+
+<div
+  class="inquiry-bar"
+  id="inquiryBar"
+  role="region"
+  aria-label="Selected items for inquiry"
+  hidden
+>
+
+  <span
+    class="inquiry-count"
+    id="inquiryCount"
+    aria-live="polite"
+  ></span>
+
+
+  <div class="inquiry-actions">
+
+    <button type="button" id="inquiryClear">CLEAR</button>
+
+    <button type="button" id="inquiryCopy">COPY LIST</button>
+
+    <a
+      class="inquiry-send"
+      id="inquirySend"
+      href="mailto:info@sierra-alloys.com"
+    >SEND INQUIRY ↗</a>
+
+  </div>
+
+</div>
+
+
+
+<!-- ========================================
      FOOTER
 ======================================== -->
 
@@ -576,7 +615,7 @@
 </footer>
 
 
-<script src="./stock.js?v=20260919-3"></script>
+<script src="./stock.js?v=20261231-2"></script>
 
 
 </body>

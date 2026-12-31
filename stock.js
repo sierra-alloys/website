@@ -1056,6 +1056,227 @@ function hideResults(){
 
 
 /* ========================================
+   INQUIRY LIST
+======================================== */
+
+const INQUIRY_EMAIL =
+  "info@sierra-alloys.com";
+
+const inquiryBar =
+  document.getElementById("inquiryBar");
+
+const inquiryCount =
+  document.getElementById("inquiryCount");
+
+const inquirySend =
+  document.getElementById("inquirySend");
+
+const inquiryCopy =
+  document.getElementById("inquiryCopy");
+
+const inquiryClear =
+  document.getElementById("inquiryClear");
+
+/* Selected item ids. Kept while filters change. */
+const selectedIds =
+  new Set();
+
+
+function inquiryLine(item){
+
+  return [
+    [
+      clean(item.material),
+      clean(item.product),
+      clean(item.type)
+    ].filter(Boolean).join(" "),
+    itemDisplay(item),
+    clean(item.astm),
+    gradeUnsDisplay(item),
+    sizeDisplay(item),
+    specificationDisplay(item)
+  ].filter(value =>
+    value && value !== "—"
+  ).join(", ");
+
+}
+
+
+function selectedItems(){
+
+  return stockData.filter(item =>
+    selectedIds.has(item.id)
+  );
+
+}
+
+
+function inquiryBody(items){
+
+  return [
+    "Hello SIERRA ALLOYS,",
+    "",
+    "I would like to inquire about the following stock:",
+    "",
+    ...items.flatMap((item,index) => [
+      `${index + 1}. ${inquiryLine(item)}`,
+      "Qty / length:",
+      ""
+    ]),
+    "Delivery destination:",
+    "Company:",
+    "Contact name:",
+    "",
+    "Thank you."
+  ].join("\r\n");
+
+}
+
+
+function updateInquiryBar(){
+
+  const items =
+    selectedItems();
+
+  const label =
+    items.length === 1
+      ? "1 ITEM"
+      : `${items.length} ITEMS`;
+
+  inquiryBar.hidden =
+    items.length === 0;
+
+  document.body.classList.toggle(
+    "has-inquiry",
+    items.length > 0
+  );
+
+  inquiryCount.textContent =
+    `${label} SELECTED`;
+
+  inquiryCopy.textContent =
+    "COPY LIST";
+
+  inquirySend.href =
+    `mailto:${INQUIRY_EMAIL}` +
+    `?subject=${encodeURIComponent(
+      `Stock inquiry (${label.toLowerCase()})`
+    )}` +
+    `&body=${encodeURIComponent(inquiryBody(items))}`;
+
+}
+
+
+function paintInquiryButton(button){
+
+  const selected =
+    selectedIds.has(button.dataset.id);
+
+  button.setAttribute(
+    "aria-pressed",
+    String(selected)
+  );
+
+  button.textContent =
+    selected
+      ? "ADDED ✓"
+      : "ADD +";
+
+}
+
+
+function paintInquiryButtons(){
+
+  document
+    .querySelectorAll(".item-inquiry")
+    .forEach(paintInquiryButton);
+
+}
+
+
+function inquiryButton(item){
+
+  const button =
+    document.createElement("button");
+
+  button.type =
+    "button";
+
+  button.className =
+    "item-inquiry";
+
+  button.dataset.id =
+    item.id;
+
+  button.setAttribute(
+    "aria-label",
+    `Add to inquiry: ${inquiryLine(item)}`
+  );
+
+  paintInquiryButton(button);
+
+  button.addEventListener(
+    "click",
+    () => {
+
+      if(!selectedIds.delete(item.id)){
+
+        selectedIds.add(item.id);
+
+      }
+
+      paintInquiryButtons();
+
+      updateInquiryBar();
+
+    }
+  );
+
+
+  return button;
+
+}
+
+
+inquiryClear.addEventListener(
+  "click",
+  () => {
+
+    selectedIds.clear();
+
+    paintInquiryButtons();
+
+    updateInquiryBar();
+
+  }
+);
+
+
+inquiryCopy.addEventListener(
+  "click",
+  async () => {
+
+    try{
+
+      await navigator.clipboard.writeText(
+        inquiryBody(selectedItems())
+      );
+
+      inquiryCopy.textContent =
+        "COPIED ✓";
+
+    }catch(error){
+
+      inquiryCopy.textContent =
+        "COPY FAILED";
+
+    }
+
+  }
+);
+
+
+/* ========================================
    DESKTOP RESULTS
 ======================================== */
 
@@ -1116,6 +1337,16 @@ function renderDesktop(data){
       </td>
 
     `;
+
+
+    const inquiryCell =
+      document.createElement("td");
+
+    inquiryCell.appendChild(
+      inquiryButton(item)
+    );
+
+    row.appendChild(inquiryCell);
 
 
     stockTableBody.appendChild(row);
@@ -1256,6 +1487,11 @@ function renderMobile(data){
       </div>
 
     `;
+
+
+    card.appendChild(
+      inquiryButton(item)
+    );
 
 
     stockMobile.appendChild(card);

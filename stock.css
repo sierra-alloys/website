@@ -635,6 +635,120 @@ select{
 
 
 /* ========================================
+   ITEM INQUIRY
+======================================== */
+
+.item-inquiry{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+
+  padding:12px 14px;
+
+  min-width:92px;
+
+  border:1px solid #111;
+  border-radius:0;
+
+  background:transparent;
+  color:#111;
+  cursor:pointer;
+
+  font-family:inherit;
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:.12em;
+  white-space:nowrap;
+
+  transition:
+    background .2s ease,
+    color .2s ease;
+}
+
+.item-inquiry[aria-pressed="true"]{
+  background:#111;
+  color:#fff;
+}
+
+@media(hover:hover){
+  .item-inquiry:hover{
+    background:#111;
+    color:#fff;
+  }
+}
+
+
+/* ========================================
+   INQUIRY BAR
+======================================== */
+
+.inquiry-bar{
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:50;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+
+  padding:14px max(28px,var(--side));
+  padding-bottom:calc(14px + env(safe-area-inset-bottom));
+
+  border-top:1px solid #333;
+  background:#0b0b0b;
+  color:#fff;
+
+  font-size:10px;
+  letter-spacing:.14em;
+}
+
+.inquiry-bar[hidden]{
+  display:none;
+}
+
+.inquiry-actions{
+  display:flex;
+  gap:10px;
+}
+
+.inquiry-actions button,
+.inquiry-send{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+
+  min-height:44px;
+  padding:0 18px;
+
+  border:1px solid #555;
+  border-radius:0;
+
+  background:transparent;
+  color:#fff;
+  cursor:pointer;
+
+  font-family:inherit;
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:.12em;
+  white-space:nowrap;
+}
+
+.inquiry-actions .inquiry-send{
+  border-color:#fff;
+  background:#fff;
+  color:#111;
+}
+
+body.has-inquiry{
+  padding-bottom:74px;
+}
+
+
+/* ========================================
    MOBILE RESULTS
 ======================================== */
 
@@ -1079,6 +1193,39 @@ footer{
 
   .stock-card .status{
     font-size:7px;
+  }
+
+  .stock-card .item-inquiry{
+    display:flex;
+    width:100%;
+    min-height:46px;
+    margin-top:22px;
+    font-size:10px;
+  }
+
+  .inquiry-bar{
+    flex-direction:column;
+    align-items:stretch;
+    gap:10px;
+    padding:12px 20px;
+    padding-bottom:calc(12px + env(safe-area-inset-bottom));
+  }
+
+  .inquiry-actions{
+    gap:8px;
+  }
+
+  .inquiry-actions button{
+    padding:0 12px;
+  }
+
+  .inquiry-send{
+    flex:1;
+    padding:0 12px;
+  }
+
+  body.has-inquiry{
+    padding-bottom:104px;
   }
 
 
